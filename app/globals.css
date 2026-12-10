@@ -886,3 +886,11 @@ html[data-mode="dark"] .find-map { filter: invert(.9) hue-rotate(180deg) saturat
   .header-actions { gap: .4rem; }
 }
 :where(section[id], [id="find-us"]) { scroll-margin-top: 80px; }
+/* intro: sharp vector-quality logo, no video */
+.intro { background: radial-gradient(circle at 50% 42%, #16402b, #04120b 70%); }
+.intro-logo { position: absolute; left: 50%; top: 42%; width: clamp(130px, 22vw, 210px); height: auto; translate: -50% -50%; filter: drop-shadow(0 0 36px rgb(240 180 48 / .35)); animation: logo-in 1.1s cubic-bezier(.2,1.1,.3,1) both, logo-glow 2.4s ease-in-out 1.1s infinite; }
+.intro-word { bottom: auto; top: calc(42% + clamp(85px, 14vw, 135px)); }
+.intro-word i { animation-delay: calc(.6s + var(--i) * .05s); }
+.intro-word small { animation-delay: 1.1s; }
+@keyframes logo-in { from { opacity: 0; scale: .6; rotate: -12deg; filter: blur(8px); } }
+@keyframes logo-glow { 50% { filter: drop-shadow(0 0 56px rgb(240 180 48 / .55)); } }
