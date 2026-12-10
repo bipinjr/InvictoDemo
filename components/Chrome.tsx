@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ModeToggle from "./ModeToggle";
+import MobileMenu from "./MobileMenu";
 import { site, withStyle, type StyleId } from "@/lib/site";
 
 const [main, second] = site.phones;
@@ -19,7 +20,7 @@ export function TopBar() {
         <span className="topbar-links">
           <a href={`tel:${main.tel}`}>Call {main.display}</a>
           <a href={wa(main.wa)}>WhatsApp us</a>
-          <Link href="/#studio-visit">Visit our studio</Link>
+          <Link href="/about#find-us">Visit our studio</Link>
         </span>
       </div>
     </div>
@@ -45,6 +46,20 @@ export function Header({ style }: { style: StyleId }) {
         <div className="header-actions">
           <a className="btn btn-ghost btn-sm" href={wa(main.wa)}><WaIcon /> WhatsApp</a>
           <Link className="btn btn-primary btn-sm" href={h("/#visit")}>Book a free visit</Link>
+          <MobileMenu
+            items={[
+              { href: h("/"), label: "Home" },
+              { href: h("/#range"), label: "Rooms we design" },
+              { href: h("/#projects"), label: "Projects" },
+              { href: h("/#pricing"), label: "Packages and prices" },
+              { href: h("/studio"), label: "AI room studio" },
+              { href: h("/about"), label: "About and studio" },
+              { href: h("/#faq"), label: "FAQ" },
+            ]}
+            call={{ href: main.tel, label: main.display }}
+            whatsapp={wa(main.wa)}
+            book={h("/#visit")}
+          />
         </div>
       </div>
     </header>

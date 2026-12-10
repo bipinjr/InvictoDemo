@@ -116,7 +116,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
                   <li>Compare before and after, then get a quote</li>
                 </ol>
                 <Link className="btn btn-primary" href={h("/studio")}>Try it free, no sign-up</Link>
-                <p className="hint" style={{ marginTop: ".75rem" }}>Real output: this empty room was redesigned by the same open-source model the studio uses.</p>
+                <p className="hint" style={{ marginTop: ".75rem" }}>A real result from our AI studio: the empty room on the left, redesigned on the right.</p>
               </div>
             </div>
             <ul className="rail" aria-label="Styles you can try">
@@ -149,7 +149,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
               </li>
             ))}
           </ul>
-          <p className="hint">Sample starting prices for this preview. Your itemised quote comes within 48 hours of the home visit.</p>
+          <p className="hint">Starting prices. Your exact, itemised quote comes within 48 hours of the free home visit.</p>
 
           <div id="warranty" className="warranty">
             <h3>What&apos;s covered</h3>
@@ -183,7 +183,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           <div className="featured">
             {site.projects.map((p) => (
               <article key={p.title + p.area} className="feat">
-                <img src={img(p.img, 1200)} alt={`${p.title} in ${p.area}, Bangalore`} loading="lazy" width={1200} height={900} />
+                <div className="feat-media">
+                  <img src={"video" in p && p.video ? poster(p.video) : img(p.img, 1200)} alt={`${p.title} in ${p.area}, Bangalore`} loading="lazy" width={1200} height={900} />
+                  {"video" in p && p.video ? <LazyVideo src={p.video} /> : null}
+                </div>
                 <h3>{p.title}, {p.area}</h3>
                 <dl>
                   <div><dt>Size</dt><dd>{p.size}</dd></div>

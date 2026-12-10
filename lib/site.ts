@@ -110,7 +110,7 @@ export const site = {
 
   // CONFIRM: real project details. Koramangala included so the Priya review links to a project.
   projects: [
-    { title: "3BHK apartment", area: "Koramangala", size: "1,450 sq ft", days: "44 days", scope: "Full home", img: P.warmLiving },
+    { title: "3BHK apartment", area: "Koramangala", size: "1,450 sq ft", days: "44 days", scope: "Full home", img: P.warmLiving, video: "/videos/living2.mp4" },
     { title: "Island kitchen", area: "Whitefield", size: "180 sq ft", days: "28 days", scope: "Kitchen", img: P.barKitchen },
     { title: "Duplex living room", area: "Indiranagar", size: "620 sq ft", days: "35 days", scope: "Living and dining", img: P.openKitchen },
   ],

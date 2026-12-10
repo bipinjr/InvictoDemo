@@ -1,4 +1,5 @@
 "use client";
+import LazyVideo from "./LazyVideo";
 import { useState } from "react";
 import { rooms, styles, moods, questions, defaultAnswers, buildPrompt, type Answers } from "@/lib/presets";
 import BeforeAfter from "./BeforeAfter";
@@ -24,7 +25,6 @@ async function toSmallJpeg(file: File) {
 const SAMPLES = [
   { src: "/samples/bare-living.jpg", label: "Bare living room" },
   { src: "/samples/empty-window.jpg", label: "Empty room, big window" },
-  { src: "/samples/empty-white.jpg", label: "White shell" },
 ];
 
 export default function RoomStudio({ quoteHref }: { quoteHref: string; initialStyle?: string }) {
@@ -232,7 +232,11 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
             {busy ? <div className="working"><span className="spinner" aria-hidden="true" />Designing your {roomLabel.toLowerCase()} four ways…</div> : null}
           </div>
         ) : (
-          <div className="empty"><p>Your photo and four redesigns will appear here.</p></div>
+          <div className="empty">
+            <img className="band-bg" src="/videos/studio.jpg" alt="" />
+            <LazyVideo src="/videos/studio.mp4" className="band-bg" />
+            <p>Your photo and four redesigns will appear here.</p>
+          </div>
         )}
 
         {designs.length ? (
