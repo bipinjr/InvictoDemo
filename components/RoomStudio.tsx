@@ -245,7 +245,7 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
           </div>
         )}
 
-        {designs.length ? (
+        {designs.length && !(error === QUOTA_MSG && !ready) ? (
           <ul className="looks" aria-label="Your four designs">
             {designs.map((d, i) => (
               <li key={d.style} style={{ "--i": i } as React.CSSProperties}>
