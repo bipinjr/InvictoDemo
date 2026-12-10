@@ -226,6 +226,12 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
       <div className="stage" aria-live="polite">
         {photo && current?.status === "succeeded" && current.output ? (
           <BeforeAfter key={current.output} before={photo} after={current.output} beforeLabel="Your photo" afterLabel={current.label} alt="Your room" hint />
+        ) : photo && !busy && error === QUOTA_MSG ? (
+          // Free limit hit: show a real earlier result so the page never ends empty
+          <div>
+            <BeforeAfter before="/pairs/living-before.jpg" after="/pairs/living-after.webp" beforeLabel="Before" afterLabel="AI redesign" alt="Example AI redesign" hint />
+            <p className="hint" style={{ marginTop: ".75rem" }}>An example result from this studio. Today&apos;s free design time on this connection is used up: try from another network or device, or tomorrow.</p>
+          </div>
         ) : photo ? (
           <div className={`stage-photo${busy ? " scanning" : ""}`} key={photo}>
             <img src={photo} alt="Your uploaded room" />
