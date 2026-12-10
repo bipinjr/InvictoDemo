@@ -16,8 +16,7 @@ const values = [
 ];
 
 const hours = [
-  ["Monday to Saturday", "10:00 am to 7:00 pm"],
-  ["Sunday", "By appointment"],
+  ["Studio visits", "By appointment, call or WhatsApp to book"],
 ];
 
 export default async function About({ searchParams }: { searchParams: Promise<{ style?: string }> }) {

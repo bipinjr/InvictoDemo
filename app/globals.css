@@ -711,7 +711,7 @@ html[data-intro-seen] .intro { display: none; }
 .theme[data-style="a"] .package:nth-child(2) { background: var(--band); color: var(--band-ink); position: relative; }
 .theme[data-style="a"] .package:nth-child(2) :is(.price, .price small, ul) { color: inherit; }
 .theme[data-style="a"] .package:nth-child(2) .price { color: var(--gold); }
-.theme[data-style="a"] .package:nth-child(2)::before { content: "Most booked"; position: absolute; top: -.8rem; right: 1.2rem; padding: .3rem .7rem; border-radius: 999px; background: var(--gold); color: #14110a; font: 700 .78rem/1 var(--font-body); }
+.theme[data-style="a"] .package:nth-child(2)::before { content: "Popular"; position: absolute; top: -.8rem; right: 1.2rem; padding: .3rem .7rem; border-radius: 999px; background: var(--gold); color: #14110a; font: 700 .78rem/1 var(--font-body); }
 
 /* booking band: dark emerald with the studio clip still behind, white form card on top */
 .theme[data-style="a"] .visit-form-band { background: radial-gradient(circle at 15% 20%, #17402d, var(--band) 60%); color: var(--band-ink); }
