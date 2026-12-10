@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ModeToggle from "./ModeToggle";
 import { site, withStyle, type StyleId } from "@/lib/site";
 
 const [main, second] = site.phones;
@@ -39,7 +40,7 @@ export function Header({ style }: { style: StyleId }) {
           <Link href={h("/#projects")}>Projects</Link>
           <Link href={h("/#pricing")}>Pricing</Link>
           <Link href={h("/studio")}>AI room studio</Link>
-          <Link href={h("/#faq")}>FAQ</Link>
+          <Link href={h("/about")}>About</Link>
         </nav>
         <div className="header-actions">
           <a className="btn btn-ghost btn-sm" href={wa(main.wa)}><WaIcon /> WhatsApp</a>
@@ -78,7 +79,7 @@ export function Footer({ style }: { style: StyleId }) {
         <nav aria-label="Company">
           <h3>Company</h3>
           <Link href={h("/#projects")}>Projects</Link>
-          <Link href={h("/#about")}>About Dheeraj</Link>
+          <Link href={h("/about")}>About and studio</Link>
           <Link href={h("/#warranty")}>Warranty</Link>
           <Link href={h("/studio")}>AI room studio</Link>
           <Link href={h("/#faq")}>FAQ</Link>
@@ -106,12 +107,7 @@ export function Footer({ style }: { style: StyleId }) {
 // Demo-only: lets the client flip between the three directions on any page.
 export function StyleSwitcher({ style, path }: { style: StyleId; path: string }) {
   return (
-    <nav className="switcher" aria-label="Preview style direction">
-      <span>Style</span>
-      {(["a", "b", "c"] as const).map((s) => (
-        <Link key={s} href={`${path}?style=${s}`} aria-current={s === style ? "page" : undefined}>{s.toUpperCase()}</Link>
-      ))}
-      <Link href="/styles" style={{ paddingInline: ".6rem" }}>Compare</Link>
-    </nav>
+    // A, B and C stay reachable at ?style=b / ?style=c and /styles; visitors get the light and dark switch
+    style && path ? <ModeToggle /> : null
   );
 }

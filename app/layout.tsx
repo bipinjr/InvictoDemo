@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Inter, Instrument_Serif, Hanken_Grotesk, Bricolage_Grotesque } from "next/font/google";
+import { ViewTransition } from "react";
 import "./globals.css";
 
 // Theme A: Manrope for headings (architectural, tight at bold), Inter for reading text
@@ -23,8 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Skip the logo intro before first paint on repeat visits and for reduced motion (see components/Intro.tsx). */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("invicto-intro-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.introSeen="1"}catch(e){}` }} />
+        {/* Light or dark before first paint: saved choice, else the device setting (see components/ModeToggle.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var m=localStorage.getItem("invicto-mode");document.documentElement.dataset.mode=m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}` }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* every Link navigation animates: old page lifts away, new page rises in (styles in globals.css) */}
+        <ViewTransition default="page">{children}</ViewTransition>
+      </body>
     </html>
   );
 }

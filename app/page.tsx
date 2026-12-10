@@ -81,6 +81,26 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           </div>
         </section>
 
+        <section className="made" aria-labelledby="made-title">
+          <div className="made-media">
+            <img src="/videos/materials.jpg" alt="" loading="lazy" />
+            <LazyVideo src="/videos/materials.mp4" />
+          </div>
+          <div className="made-copy">
+            <h2 id="made-title">Made in our own unit in Ullal</h2>
+            <p>Every shutter is cut, edge-banded and finished on our own machines, so the finish you pick in the studio is the finish that reaches your home.</p>
+            <ul>
+              <li><b>BWP plywood</b> for kitchens and bathrooms</li>
+              <li><b>CNC-cut</b> panels, accurate to the millimetre</li>
+              <li><b>80+ finishes</b> to see and touch before you sign</li>
+            </ul>
+          </div>
+          <div className="made-media">
+            <img src="/videos/factory.jpg" alt="" loading="lazy" />
+            <LazyVideo src="/videos/factory.mp4" />
+          </div>
+        </section>
+
         <Chapters style={style} />
 
         <section className="section discover" aria-labelledby="discover-title">
@@ -103,7 +123,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
               {aiStyles.map((s) => (
                 <li key={s.id}>
                   <Link className="rail-card" href={h(`/studio?preset=${s.id}`)}>
-                    <img src={s.sample} alt="" loading="lazy" width={600} height={450} />
+                    <span className="rail-media">
+                      <img src={`/videos/style-${s.id}.jpg`} alt="" loading="lazy" width={600} height={450} />
+                      <LazyVideo src={`/videos/style-${s.id}.mp4`} />
+                    </span>
                     <span className="rail-name">{s.label}</span>
                     <span className="rail-dots" aria-hidden="true">{s.colors.map((c) => <i key={c} style={{ background: c }} />)}</span>
                     <span className="rail-cta">Try on my room</span>
@@ -227,6 +250,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
         </section>
 
         <section id="visit" className="section visit-form-band" aria-labelledby="visit-title">
+          <img className="band-bg" src="/videos/booking.jpg" alt="" loading="lazy" />
+          <LazyVideo src="/videos/booking.mp4" className="band-bg" />
           <div className="wrap contact">
             <div>
               <h2 id="visit-title">Book a free home visit</h2>

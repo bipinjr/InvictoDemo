@@ -20,8 +20,16 @@ async function toSmallJpeg(file: File) {
 }
 
 
+// Demo photos so a visitor can try the studio without their own picture
+const SAMPLES = [
+  { src: "/samples/bare-living.jpg", label: "Bare living room" },
+  { src: "/samples/empty-window.jpg", label: "Empty room, big window" },
+  { src: "/samples/empty-white.jpg", label: "White shell" },
+];
+
 export default function RoomStudio({ quoteHref }: { quoteHref: string; initialStyle?: string }) {
   const [photo, setPhoto] = useState<string | null>(null);
+  const [sample, setSample] = useState("");
   const [room, setRoom] = useState<string>("living");
   const [answers, setAnswers] = useState<Answers>(() => defaultAnswers("living"));
   const [mood, setMood] = useState<string>("cozy");
@@ -34,7 +42,14 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
   const [uploadPct, setUploadPct] = useState<number | null>(null); // null = not uploading
   const [dock, setDock] = useState(false); // floating status panel
 
+  async function trySample(src: string) {
+    const blob = await (await fetch(src)).blob();
+    await pick(new File([blob], src.split("/").pop()!, { type: "image/jpeg" }));
+    setSample(src);
+  }
+
   async function pick(file?: File) {
+    setSample("");
     setError("");
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return setError("Use a JPG, PNG or WebP photo. iPhone HEIC photos: share as JPG first.");
@@ -132,6 +147,15 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
             <b>{photo ? "Change photo" : "Choose a photo or take one"}</b>
             <span>or drag it here. Shoot from a corner, in daylight, with the whole wall in frame.</span>
           </label>
+          <div className="samples">
+            <span>No photo handy? Try one of ours:</span>
+            {SAMPLES.map((s) => (
+              <button key={s.src} type="button" className={photo && sample === s.src ? "on" : ""} onClick={() => trySample(s.src)} aria-label={`Use sample photo: ${s.label}`}>
+                <img src={s.src} alt="" width={120} height={68} />
+                <small>{s.label}</small>
+              </button>
+            ))}
+          </div>
         </fieldset>
 
         {photo ? (
