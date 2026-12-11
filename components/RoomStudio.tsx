@@ -230,7 +230,7 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
 
       <div className="stage" aria-live="polite">
         {photo && current?.fallback && current.output ? (
-          <figure className="fallback-look">
+          <figure className="fallback-look" key={current.output}>
             <img src={current.output} alt={`${current.label} interior by Invicto`} />
             <figcaption>{current.label} style, from our studio. Tap the design button again to redesign your own photo.</figcaption>
           </figure>
