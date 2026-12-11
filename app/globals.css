@@ -909,3 +909,10 @@ html[data-mode="dark"] .find-map { filter: invert(.9) hue-rotate(180deg) saturat
 .fallback-look { margin: 0; }
 .fallback-look img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: inherit; display: block; }
 .fallback-look figcaption { font-size: 14px; opacity: .75; padding: 8px 2px 0; }
+.drag-hint { font-style: normal; }
+@media (hover: none) { .drag-hint { display: none; } }
+.stage { scroll-margin-top: 84px; }
+@media (max-width: 600px) {
+  .dock { bottom: 5rem; } /* clear the WhatsApp and theme buttons */
+  .cam-btn { min-height: 52px; }
+}

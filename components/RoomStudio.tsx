@@ -81,6 +81,8 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
     e.preventDefault();
     if (!photo) return setError("Add a photo of your room first.");
     setError(""); setBusy(true); setPicked(0); setDock(true); setUploadPct(0);
+    // On phones the results sit below the long form: take the visitor there so they see progress.
+    if (matchMedia("(max-width: 860px)").matches) document.querySelector(".stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
     const m = moods.find((x) => x.id === mood)!;
     const list: Design[] = m.styles.map((s) => ({ style: s, label: styles.find((x) => x.id === s)!.label, status: "queued" }));
     setDesigns(list);
@@ -123,9 +125,10 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
   const finished = designs.filter((d) => d.status === "succeeded" || d.status === "failed").length;
   const status =
     uploadPct !== null ? { title: "Uploading your photo", sub: `${Math.round(uploadPct * 100)}%`, p: uploadPct * 0.1 }
-    : running ? { title: `Designing ${running.label}`, sub: `${ready} of ${designs.length} ready · about a minute each`, p: 0.1 + (finished + 0.5) / designs.length * 0.9 }
+    : running ? { title: `Designing ${running.label}`, sub: `${ready} of ${designs.length} ready · under a minute each`, p: 0.1 + (finished + 0.5) / designs.length * 0.9 }
     : busy ? { title: "Getting ready", sub: "Waking up the design engine", p: 0.05 }
-    : ready ? { title: ready === designs.length ? "Your 4 designs are ready" : `${ready} of ${designs.length} designs ready`, sub: "Tap a design to compare it with your photo", p: 1 }
+    : ready && designs.every((d) => d.fallback) ? { title: "4 style ideas for your room", sub: "From our studio. Tap one to see it bigger", p: 1 }
+    : ready ? { title: ready === designs.length ? "Your 4 designs are ready" : `${ready} of ${designs.length} designs ready`, sub: designs.some((d) => d.fallback) ? "Tap a design to see it bigger" : "Tap a design to compare it with your photo", p: 1 }
     : { title: "No designs this time", sub: error || "Try again in a minute.", p: 1 };
 
   return (
@@ -145,8 +148,8 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
             onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files[0]); }}
           >
             <input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => pick(e.target.files?.[0])} />
-            <b>{photo ? "Change photo" : "Choose a photo or take one"}</b>
-            <span>or drag it here. Shoot from a corner, in daylight, with the whole wall in frame.</span>
+            <b>{photo ? "Change photo" : "Choose a photo"}</b>
+            <span><i className="drag-hint">or drag it here. </i>Shoot from a corner, in daylight, with the whole wall in frame.</span>
           </label>
           <CameraButton onPhoto={pick} />
           <div className="samples">
