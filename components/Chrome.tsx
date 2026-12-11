@@ -33,7 +33,7 @@ export function Header({ style }: { style: StyleId }) {
     <header className="header">
       <div className="wrap">
         <Link className="logo" href={h("/")}>
-          <img className="logo-mark" src="/logo.png" alt="" width="44" height="44" />
+          <img className="logo-mark" src="/logo.svg" alt="" width="44" height="44" />
           <span>Invicto<small>Design Studio</small></span>
         </Link>
         <nav className="nav" aria-label="Main">
@@ -80,7 +80,7 @@ export function Footer({ style }: { style: StyleId }) {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="logo"><img className="logo-mark" src="/logo.png" alt="" width="44" height="44" /><span>Invicto<small>Design Studio</small></span></p>
+          <p className="logo"><img className="logo-mark" src="/logo.svg" alt="" width="44" height="44" /><span>Invicto<small>Design Studio</small></span></p>
           <p className="footer-note">Home interiors designed in 3D and installed in 45 days. Designed and built in Ullal, Bengaluru.</p>
           <p className="socials">
             <a href={site.social.instagram} rel="noopener">Instagram</a>
