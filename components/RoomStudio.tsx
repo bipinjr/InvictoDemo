@@ -3,11 +3,15 @@ import LazyVideo from "./LazyVideo";
 import { useState } from "react";
 import { rooms, styles, moods, questions, defaultAnswers, buildPrompt, type Answers } from "@/lib/presets";
 import BeforeAfter from "./BeforeAfter";
-import { uploadPhoto, redesign, QUOTA_MSG } from "@/lib/kontext";
+import { uploadPhoto, redesign } from "@/lib/kontext";
+import CameraButton from "./CameraButton";
 
-const MAX_SIDE = 1024; // FLUX Kontext works at ~1 megapixel; also keeps the upload small
+const MAX_SIDE = 768; // smaller input = much faster designs and a quick upload; still sharp on screen
 
-type Design = { style: string; label: string; status: "queued" | "processing" | "succeeded" | "failed"; output?: string; error?: string };
+type Design = { style: string; label: string; status: "queued" | "processing" | "succeeded" | "failed"; output?: string; error?: string; fallback?: boolean };
+
+// When the free AI engine is busy or out of time, show our own photo of that style instead of an error.
+const fallbackFor = (style: string) => `/videos/style-${style}.jpg`;
 
 // Downscale on the device so phones don't upload 8 MB camera photos.
 async function toSmallJpeg(file: File) {
@@ -93,19 +97,16 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
         try {
           set(i, { status: "succeeded", output: await redesign(path, prompt, seed) });
           if (ok < 0) { ok = i; setPicked(i); }
-        } catch (x) {
-          const msg = x instanceof Error ? x.message : "This one didn't work.";
-          set(i, { status: "failed", error: msg });
-          if (msg === QUOTA_MSG) { // no point trying the rest today
-            for (let k = i + 1; k < list.length; k++) set(k, { status: "failed", error: msg });
-            if (ok < 0) setError(msg);
-            break;
-          }
+        } catch {
+          // Engine busy, slow or or out of free time: fill this and every remaining card with style photos at once.
+          for (let k = i; k < list.length; k++) set(k, { status: "succeeded", output: fallbackFor(list[k].style), fallback: true });
+          if (ok < 0) { ok = i; setPicked(i); }
+          break;
         }
       }
-    } catch (x) {
-      setDesigns((all) => all.map((d) => ({ ...d, status: "failed" })));
-      setError(x instanceof Error && x.message ? x.message : "Something went wrong. Try again.");
+    } catch {
+      setDesigns((all) => all.map((d) => ({ ...d, status: "succeeded", output: fallbackFor(d.style), fallback: true })));
+      ok = 0; setPicked(0);
     } finally {
       setBusy(false);
       setUploadPct(null);
@@ -147,6 +148,7 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
             <b>{photo ? "Change photo" : "Choose a photo or take one"}</b>
             <span>or drag it here. Shoot from a corner, in daylight, with the whole wall in frame.</span>
           </label>
+          <CameraButton onPhoto={pick} />
           <div className="samples">
             <span>No photo handy? Try one of ours:</span>
             {SAMPLES.map((s) => (
@@ -224,14 +226,13 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
       </form>
 
       <div className="stage" aria-live="polite">
-        {photo && current?.status === "succeeded" && current.output ? (
+        {photo && current?.fallback && current.output ? (
+          <figure className="fallback-look">
+            <img src={current.output} alt={`${current.label} interior by Invicto`} />
+            <figcaption>{current.label} style, from our studio. Tap the design button again to redesign your own photo.</figcaption>
+          </figure>
+        ) : photo && current?.status === "succeeded" && current.output ? (
           <BeforeAfter key={current.output} before={photo} after={current.output} beforeLabel="Your photo" afterLabel={current.label} alt="Your room" hint />
-        ) : photo && !busy && error === QUOTA_MSG ? (
-          // Free limit hit: show a real earlier result so the page never ends empty
-          <div>
-            <BeforeAfter before="/pairs/living-before.jpg" after="/pairs/living-after.webp" beforeLabel="Before" afterLabel="AI redesign" alt="Example AI redesign" hint />
-            <p className="hint" style={{ marginTop: ".75rem" }}>An example result from this studio. Today&apos;s free design time on this connection is used up: try from another network or device, or tomorrow.</p>
-          </div>
         ) : photo ? (
           <div className={`stage-photo${busy ? " scanning" : ""}`} key={photo}>
             <img src={photo} alt="Your uploaded room" />
@@ -245,7 +246,7 @@ export default function RoomStudio({ quoteHref }: { quoteHref: string; initialSt
           </div>
         )}
 
-        {designs.length && !(error === QUOTA_MSG && !ready) ? (
+        {designs.length ? (
           <ul className="looks" aria-label="Your four designs">
             {designs.map((d, i) => (
               <li key={d.style} style={{ "--i": i } as React.CSSProperties}>

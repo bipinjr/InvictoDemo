@@ -20,6 +20,7 @@ export async function uploadPhoto(dataUrl: string, onProgress?: (p: number) => v
       busy();
     };
     xhr.onerror = busy;
+    xhr.timeout = 30000; xhr.ontimeout = busy; // never let a demo hang on a slow upload
     xhr.send(fd);
   });
 }
@@ -30,11 +31,11 @@ export async function redesign(path: string, prompt: string, seed: number) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     // input_image, prompt, seed, randomize_seed, guidance_scale, steps
-    body: JSON.stringify({ data: [{ path, meta: { _type: "gradio.FileData" } }, prompt, seed, false, 2.5, 28] }),
+    body: JSON.stringify({ data: [{ path, meta: { _type: "gradio.FileData" } }, prompt, seed, false, 2.5, 18] }), // 18 steps: ~35% faster than the default 28, little visible loss
   });
   const { event_id } = await r.json().catch(() => ({}));
   if (!r.ok || !event_id) throw new Error("The free design engine is busy. Try again in a minute.");
-  const text = await (await fetch(`${SPACE}/gradio_api/call/infer/${event_id}`)).text(); // server-sent events
+  const text = await (await fetch(`${SPACE}/gradio_api/call/infer/${event_id}`, { signal: AbortSignal.timeout(70000) })).text(); // server-sent events
   const done = text.match(/event: complete\s*\ndata: (.*)/);
   // ZeroGPU answers a spent quota with a bare "event: error / data: null".
   if (!done) throw new Error(QUOTA_MSG);

@@ -896,3 +896,16 @@ html[data-mode="dark"] .find-map { filter: invert(.9) hue-rotate(180deg) saturat
 @keyframes orbit-in { from { opacity: 0; scale: .7; } }
 @keyframes orbit-spin { to { stroke-dashoffset: -1; } }
 @keyframes rays { 0% { opacity: 0; scale: .5; rotate: 0deg; } 25% { opacity: 1; } 100% { opacity: .85; scale: 1.15; rotate: 8deg; } }
+
+/* AI studio: camera + fallback look */
+.cam-btn { width: 100%; margin-top: 10px; justify-content: center; }
+.cam { position: fixed; inset: 0; z-index: 200; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cam video { width: 100%; max-height: 78vh; object-fit: contain; }
+.cam-tip { color: #fff; opacity: .85; margin: 10px 16px 0; text-align: center; font-size: 15px; }
+.cam-bar { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 18px; }
+.cam-bar .btn { color: #fff; border-color: rgb(255 255 255 / .5); }
+.cam-shutter { width: 72px; height: 72px; border-radius: 50%; background: #fff; border: 5px solid rgb(255 255 255 / .4); background-clip: padding-box; cursor: pointer; }
+.cam-shutter:focus-visible { outline: 3px solid #f6b934; outline-offset: 3px; }
+.fallback-look { margin: 0; }
+.fallback-look img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: inherit; display: block; }
+.fallback-look figcaption { font-size: 14px; opacity: .75; padding: 8px 2px 0; }
