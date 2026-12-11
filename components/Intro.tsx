@@ -1,58 +1,49 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-// Opening moment, once per visit. A code rebuild of the Flow logo clip (the clip itself was too soft):
-// vector logo grows in, gold orbit ring, light sweep, then gold rays and a spark burst. Sharp at any size.
+// Opening moment, once per visit: a code rebuild of the Flow logo clip, played as one continuous take.
+// Every moving layer animates only transform/opacity, so the browser runs it on the GPU compositor and it
+// stays smooth even while the page loads underneath. No canvas, no per-frame JavaScript.
 // Tap or any key skips. Off for reduced motion.
 const KEY = "invicto-intro-seen";
-const BURST_MS = 1500;
-const MAX_MS = 3000;
+const MAX_MS = 3300;
+
+// Fixed-seed random so server and client render the same sparks.
+function sparks(seed: number, n: number, minR: number) {
+  let s = seed;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  return Array.from({ length: n }, () => {
+    const a = rnd() * Math.PI * 2, r = minR + Math.sqrt(rnd()) * (100 - minR);
+    return { x: +(Math.cos(a) * r).toFixed(1), y: +(Math.sin(a) * r).toFixed(1), r: +(0.35 + rnd() * 0.9).toFixed(2), o: +(0.45 + rnd() * 0.55).toFixed(2) };
+  });
+}
+const NEAR = sparks(7, 70, 10), FAR = sparks(19, 60, 30), DUST = sparks(41, 34, 0);
+
+function Burst({ dots, className }: { dots: ReturnType<typeof sparks>; className: string }) {
+  const id = `g-${className.replace(/\W+/g, "-")}`; // url(#id) breaks on spaces
+  return (
+    <svg className={className} viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id={id}>
+          <stop offset="0" stopColor="#fff6dc" />
+          <stop offset=".35" stopColor="#ffd27a" stopOpacity=".9" />
+          <stop offset="1" stopColor="#ffb43c" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r} opacity={d.o} fill={`url(#${id})`} />)}
+    </svg>
+  );
+}
 
 export default function Intro() {
   const [phase, setPhase] = useState<"in" | "out" | "gone">("in");
-  const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (sessionStorage.getItem(KEY) || matchMedia("(prefers-reduced-motion: reduce)").matches) return setPhase("gone");
     const out = () => setPhase((p) => (p === "in" ? "out" : p));
     const cap = setTimeout(out, MAX_MS);
     addEventListener("keydown", out, { once: true });
-
-    // Sparks: light dust, then one gold burst out of the logo. Cheap on purpose: one pre-blurred sprite
-    // stamped with drawImage (no per-spark shadowBlur), ~140 sparks, capped resolution, stops when faded.
-    const c = canvas.current!, x = c.getContext("2d")!;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    const W = (c.width = Math.round(innerWidth * dpr)), H = (c.height = Math.round(innerHeight * dpr));
-    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.16;
-    const sprite = document.createElement("canvas");
-    sprite.width = sprite.height = 32;
-    const sx = sprite.getContext("2d")!, g = sx.createRadialGradient(16, 16, 0, 16, 16, 16);
-    g.addColorStop(0, "rgba(255,240,200,1)"); g.addColorStop(0.25, "rgba(255,210,120,.85)"); g.addColorStop(1, "rgba(255,180,60,0)");
-    sx.fillStyle = g; sx.fillRect(0, 0, 32, 32);
-    type P = { x: number; y: number; vx: number; vy: number; s: number; a: number; burst: boolean };
-    const ps: P[] = Array.from({ length: 24 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.2, vy: -Math.random() * 0.3, s: (Math.random() * 5 + 3) * dpr, a: Math.random() * 0.5 + 0.2, burst: false }));
-    const t0 = performance.now();
-    let burst = false, raf = 0;
-    const tick = (t: number) => {
-      if (!burst && t - t0 > BURST_MS) {
-        burst = true;
-        for (let i = 0; i < 140; i++) {
-          const ang = Math.random() * Math.PI * 2, sp = (Math.random() ** 0.5) * 20 * dpr + 2;
-          ps.push({ x: cx + Math.cos(ang) * R * 0.6, y: cy + Math.sin(ang) * R * 0.6, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, s: (Math.random() * 7 + 4) * dpr, a: 1, burst: true });
-        }
-      }
-      x.clearRect(0, 0, W, H);
-      x.globalCompositeOperation = "lighter";
-      for (const p of ps) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.burst) { p.vx *= 0.96; p.vy *= 0.96; p.a *= 0.985; }
-        x.globalAlpha = p.a;
-        x.drawImage(sprite, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
-      }
-      if (t - t0 < MAX_MS + 1200) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => { clearTimeout(cap); removeEventListener("keydown", out); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(cap); removeEventListener("keydown", out); };
   }, []);
 
   if (phase === "gone") return null;
@@ -63,12 +54,16 @@ export default function Intro() {
       onClick={() => setPhase("out")}
       onAnimationEnd={(e) => { if (e.animationName === "intro-out") { sessionStorage.setItem(KEY, "1"); setPhase("gone"); } }}
     >
-      <div className="intro-rays" />
-      <canvas ref={canvas} className="intro-sparks" />
-      <svg className="intro-orbit" viewBox="-100 -40 200 80"><ellipse rx="96" ry="30" pathLength="1" /></svg>
-      <div className="intro-mark">
-        <img src="/logo.svg" alt="" />
-        <span className="intro-shine" />
+      <div className="intro-scene">
+        <Burst dots={DUST} className="intro-dust" />
+        <div className="intro-rays" />
+        <Burst dots={FAR} className="intro-burst far" />
+        <Burst dots={NEAR} className="intro-burst near" />
+        <div className="intro-ring"><i /></div>
+        <div className="intro-mark">
+          <img src="/logo.svg" alt="" fetchPriority="high" decoding="sync" />
+          <span className="intro-shine"><i /></span>
+        </div>
       </div>
     </div>
   );
