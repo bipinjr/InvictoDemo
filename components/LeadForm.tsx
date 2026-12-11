@@ -23,10 +23,10 @@ export default function LeadForm({ defaultType = "" }: { defaultType?: string })
   if (sent)
     return (
       <div className="success" role="status">
-        <h3>Thanks, {sent.name}.</h3>
-        <p style={{ margin: ".5rem 0 1.25rem" }}>We&apos;ll call you on {sent.phone} within one working day to book your home visit.</p>
+        <h3>One last step, {sent.name}.</h3>
+        <p style={{ margin: ".5rem 0 1.25rem" }}>Send your request on WhatsApp so it reaches the studio. We&apos;ll call you on {sent.phone} within one working day to book your home visit.</p>
         <a className="btn btn-primary" href={`https://wa.me/${site.phones[0].wa}?text=${encodeURIComponent(sent.msg)}`} target="_blank" rel="noopener">
-          Send this on WhatsApp now
+          Send my request on WhatsApp
         </a>
       </div>
     );

@@ -11,6 +11,8 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--f-hanken" });
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--f-bricolage" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://invictodemojr.vercel.app"),
+  openGraph: { siteName: "Invicto Design Studio", type: "website", images: ["/videos/hero.jpg"] },
   title: "Invicto Design Studio | Home interiors in Bangalore",
   description:
     "Home interiors in Bangalore: modular kitchens, bedrooms, living rooms and full homes, designed in 3D and installed in 45 days. Try our AI room studio free.",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { styleDirections } from "@/lib/site";
 import ScaledFrame from "@/components/ScaledFrame";
 
-export const metadata = { title: "Style directions | Invicto redesign" };
+export const metadata = { title: "Style directions | Invicto redesign", robots: { index: false } };
 
 export default function Styles() {
   return (
