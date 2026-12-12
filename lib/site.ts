@@ -1,4 +1,5 @@
 // Content for the redesign. Facts come from the live site and the audit (invicto-audit.html).
+// Demo build: phone, email, street address, social links and founder name are dummy values, not the client's.
 // Anything marked CONFIRM must be checked with the client before launch (see CONFIRM.md).
 // Photos are free Unsplash images used as stand-ins until Invicto's own project photos arrive.
 // First frame of a Flow clip, shown until the clip plays (and instead of it with reduced motion).
@@ -59,15 +60,15 @@ export const chapters = {
 export const site = {
   name: "Invicto Design Studio",
   phones: [
-    { display: "+91 84312 46164", tel: "+918431246164", wa: "918431246164" },
-    { display: "+91 99027 67389", tel: "+919902767389", wa: "919902767389" },
+    { display: "+91 90000 00001", tel: "+919000000001", wa: "919000000001" },
+    { display: "+91 90000 00002", tel: "+919000000002", wa: "919000000002" },
   ],
-  email: "info@invictodesignstudio.com",
+  email: "hello@example.com",
   replyPromise: "We reply within one working day", // CONFIRM: audit suggests "2 hours" only if true
-  address: "#343, Upakar Residency, near KA 41 RTO, Ullal, Bengaluru 560110",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Upakar+Residency+Ullal+Bengaluru+560110",
-  social: { instagram: "https://www.instagram.com/INVICTOdesignstudios/", facebook: "https://www.facebook.com/profile.php?id=61574060526932" },
-  founder: { name: "Dheeraj T", initials: "DT", role: "Founder and lead designer" },
+  address: "#12, 4th Cross, Sample Layout, Ullal, Bengaluru 560110",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Ullal+Bengaluru+560110",
+  social: { instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/" },
+  founder: { name: "Arjun Rao", initials: "AR", role: "Founder and lead designer" },
 
   heroSlides: [
     { tab: "Homes", title: "Homes designed before they're built", text: "See every room in 3D first. Then we make it in our own unit and install it in 45 days.", cta: "Book a free home visit", href: "#visit", img: P.luxeLiving, video: "/videos/hero.mp4" },

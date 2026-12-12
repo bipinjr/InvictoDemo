@@ -5,7 +5,7 @@ import LazyVideo from "@/components/LazyVideo";
 
 export const metadata = {
   title: "About and studio | Invicto Design Studio",
-  description: "Meet Dheeraj T and the Invicto team. Visit our design studio and workshop in Ullal, Bengaluru: address, map, hours and how we work.",
+  description: "Meet Arjun Rao and the Invicto team. Visit our design studio and workshop in Ullal, Bengaluru: address, map, hours and how we work.",
 };
 
 const values = [
@@ -41,7 +41,7 @@ export default async function About({ searchParams }: { searchParams: Promise<{ 
         <section className="section wrap about-story" aria-labelledby="story-title">
           <div>
             <h2 id="story-title" className="eyebrow-title">Why Invicto exists</h2>
-            <p className="lead">Most interior projects go wrong in the gap between the drawing and the build. Dheeraj T started Invicto to close that gap: the people who design your home are the people who make it.</p>
+            <p className="lead">Most interior projects go wrong in the gap between the drawing and the build. Arjun Rao started Invicto to close that gap: the people who design your home are the people who make it.</p>
             <p>We sit with you at home, measure every wall, and show you the finished rooms in 3D before a single panel is cut. Then our own workshop in Ullal builds it, and our own team installs it in about 45 days.</p>
           </div>
           <ul className="facts">

@@ -218,7 +218,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
                 <span className="avatar" aria-hidden="true">{site.founder.initials}</span>
                 <div>
                   <h3>{site.founder.name}</h3>
-                  <p>{site.founder.role}. Dheeraj meets every client at the first visit and signs off every design before it goes into production.</p>
+                  <p>{site.founder.role}. Arjun meets every client at the first visit and signs off every design before it goes into production.</p>
                 </div>
               </div>
             </div>
